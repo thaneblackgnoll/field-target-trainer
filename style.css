@@ -38,3 +38,8 @@ button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
  .hint{display:none}.overlay{inset:10% 7%;padding:16px}.aim-readout{bottom:4%;font-size:12px}
  input,select,button{padding:7px 8px}#fire{padding:10px}
 }
+/* fit fix: never cut off bottom */
+body{overflow:auto}
+main{height:auto;min-height:100dvh}
+.scope-wrap{width:min(100%,calc(100dvh - 150px),720px)}
+@media(max-width:760px){.layout{grid-template-rows:auto auto}.scope-wrap{width:min(100%,92vw)}aside{overflow:visible}}

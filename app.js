@@ -169,7 +169,7 @@ function draw(now=0){
     ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();
   }
   if(pellet){ctx.fillStyle='#111';ctx.beginPath();ctx.arc(C+pellet.zMil*PX_PER_MIL,C-pellet.yMil*PX_PER_MIL,pellet.r,0,7);ctx.fill();}
-  const rx=C-aim.windMil*PX_PER_MIL,ry=C+aim.elevMil*PX_PER_MIL;
+  const rx=C+aim.windMil*PX_PER_MIL,ry=C-aim.elevMil*PX_PER_MIL;
   ctx.strokeStyle='rgba(8,8,8,.92)';ctx.lineWidth=2;
   ctx.beginPath();ctx.moveTo(0,ry);ctx.lineTo(W,ry);ctx.moveTo(rx,0);ctx.lineTo(rx,W);ctx.stroke();
   ctx.fillStyle='#111';
@@ -180,8 +180,8 @@ function draw(now=0){
 }
 function setAim(e){
   const r=canvas.getBoundingClientRect();
-  aim.windMil=-(((e.clientX-r.left)/r.width*canvas.width)-canvas.width/2)/PX_PER_MIL;
-  aim.elevMil=(((e.clientY-r.top)/r.height*canvas.height)-canvas.height/2)/PX_PER_MIL;
+  aim.windMil=(((e.clientX-r.left)/r.width*canvas.width)-canvas.width/2)/PX_PER_MIL;
+  aim.elevMil=-(((e.clientY-r.top)/r.height*canvas.height)-canvas.height/2)/PX_PER_MIL;
   aim.windMil=Math.max(-7,Math.min(7,aim.windMil));aim.elevMil=Math.max(-7,Math.min(7,aim.elevMil));
   updateAimReadout();
 }

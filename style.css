@@ -51,3 +51,12 @@ main{height:auto;min-height:100dvh}
  .overlay button{padding:14px;font-size:17px;position:sticky;bottom:0}
  header{flex-wrap:wrap}.scorebox{font-size:11px}
 }
+/* phone one-screen */
+@media(max-width:760px){
+ main{padding:6px 8px;gap:6px}h1{font-size:19px}.scorebox{display:none}
+ .scope-wrap{width:min(88vw,52dvh)}
+ aside{gap:6px}.controls{gap:6px}label{font-size:12px}
+ #status{font-size:12px;padding:6px 8px}#coach{min-height:54px;font-size:12px}
+ #fire{position:sticky;bottom:6px;padding:14px;font-size:17px;z-index:5}
+ input,select,button{padding:6px}
+}

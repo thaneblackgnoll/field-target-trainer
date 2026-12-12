@@ -43,3 +43,11 @@ body{overflow:auto}
 main{height:auto;min-height:100dvh}
 .scope-wrap{width:min(100%,calc(100dvh - 150px),720px)}
 @media(max-width:760px){.layout{grid-template-rows:auto auto}.scope-wrap{width:min(100%,92vw)}aside{overflow:visible}}
+/* phone fix */
+@media(max-width:760px){
+ .scope-wrap{border-radius:24px}
+ .overlay{inset:4%;padding:14px;overflow:auto;justify-content:flex-start}
+ .overlay h2{font-size:19px}.overlay ol{font-size:13px;line-height:1.35;margin:2px 0 8px}
+ .overlay button{padding:14px;font-size:17px;position:sticky;bottom:0}
+ header{flex-wrap:wrap}.scorebox{font-size:11px}
+}

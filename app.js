@@ -273,6 +273,7 @@ $('next').onclick=()=>{
   setControls(true);status();requestFocus();
 };
 async function start(){
+  $('startPanel').style.display='none';$('status').textContent='Loading engine…';
   if(!wasm)await loadWasm();
   wasm.init_course((Math.random()*2**31)|0);
   targetIndex=0;target=presentation(0);pendingNext=null;score=0;

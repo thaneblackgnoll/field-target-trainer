@@ -112,7 +112,7 @@ function drawSilhouette(kind,s){
 function drawFlags(now){
   const labels=['near','mid','far'];
   target.windClues.flags.forEach((f,i)=>{
-    const x=112+i*92,y=592-i*72;
+    const x=158+i*84,y=556-i*64;
     const strength={calm:0,light:1,moderate:2,fresh:3,strong:4}[f.strength]??1;
     const len=18+strength*15, droop=(4-strength)*7+Math.sin(now/180+i)*strength*1.6;
     ctx.strokeStyle='#e8e6da';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-86);ctx.stroke();
@@ -263,7 +263,7 @@ $('fire').onclick=async()=>{
       `Coach: range ${r.coach.rangeCallCm} cm · wind drift ${r.coach.windCm} cm · your wind hold ${r.coach.aimWindageCm} cm · hold/dial ${r.coach.holdDialCm} cm\n${r.coach.lesson}`+
       (r.summary?`\n\nRound complete: ${r.summary.score} / ${r.summary.total}. Restart when ready.`:'');
     $('next').hidden=!pendingNext;$('again').hidden=false;
-    if(!pendingNext){target=null;status();}
+    if(!pendingNext){target=null;status();$('fireLabel').textContent='Round complete';}
   }catch(e){$('coach').textContent=String(e.message||e);setControls(true);}
   busy=false;
 };
@@ -273,11 +273,11 @@ $('next').onclick=()=>{
   setControls(true);status();requestFocus();
 };
 async function start(){
-  $('startPanel').style.display='none';$('status').textContent='Loading engine…';
+  document.getElementById('startPanel')?.remove();$('status').textContent='Loading engine…';
   if(!wasm)await loadWasm();
   wasm.init_course((Math.random()*2**31)|0);
   targetIndex=0;target=presentation(0);pendingNext=null;score=0;
-  resetTargetControls();$('startPanel').hidden=true;$('again').hidden=false;$('next').hidden=true;
+  resetTargetControls();$('fireLabel').textContent='Fire';$('again').hidden=false;$('next').hidden=true;
   $('coach').textContent='Focus until sharp, call the range, read the flags, then fire.';
   setControls(true);status();requestFocus();
 }

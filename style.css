@@ -60,3 +60,5 @@ main{height:auto;min-height:100dvh}
  #fire{position:sticky;bottom:6px;padding:14px;font-size:17px;z-index:5}
  input,select,button{padding:6px}
 }
+
+#coach,.hint{flex:none}

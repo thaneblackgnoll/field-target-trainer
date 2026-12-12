@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Target Trainer — Playable Demo</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <header>
+    <div><h1>Field Target Trainer</h1>
+    <p class="sub">Range it, read the flags, hold or dial, send it.</p></div>
+    <div class="scorebox"><span>FT scoring</span><b>Kill zone = 1 · Faceplate / miss = 0</b></div>
+  </header>
+  <section class="layout">
+    <div class="scope-wrap">
+      <canvas id="scope" width="720" height="720" aria-label="Scope view. Move mouse or touch to aim."></canvas>
+      <div id="startPanel" class="overlay">
+        <h2>10-target FT round</h2>
+        <ol>
+          <li>Focus parallax until the silhouette is sharp.</li>
+          <li>Call the range yourself — focus no longer fills it in.</li>
+          <li>Read the three flags, hold or dial, then fire.</li>
+        </ol>
+        <button id="start" type="button">Start round</button>
+      </div>
+      <div id="aimReadout" class="aim-readout">Hold 0.0 ↑ · 0.0 → mil</div>
+    </div>
+    <aside>
+      <div id="status" aria-live="polite">Press Start round when ready.</div>
+      <div class="controls">
+        <label>Parallax focus <span><b id="focusVal">30</b> yd · <b id="focusLabel">—</b></span>
+          <input id="focus" type="range" min="10" max="60" step="0.5" value="30" disabled></label>
+        <label>Called range (yd)
+          <span class="called-row"><input id="called" type="number" min="5" max="80" step="0.5" value="30" disabled>
+          <button id="useFocus" type="button" disabled>Use focus</button></span></label>
+        <label>Stance
+          <select id="stance" disabled><option>bench</option><option>prone</option>
+          <option selected>kneeling</option><option>standing</option></select></label>
+        <div class="dial"><span>Elevation clicks</span>
+          <button id="elevDown" type="button" disabled>−</button><b id="elevVal">0</b><button id="elevUp" type="button" disabled>+</button></div>
+        <div class="dial"><span>Windage clicks</span>
+          <button id="windDown" type="button" disabled>−</button><b id="windVal">0</b><button id="windUp" type="button" disabled>+</button></div>
+      </div>
+      <div class="actions">
+        <button id="fire" type="button" disabled><span id="fireLabel">Fire</span><i id="cooldown"></i></button>
+        <button id="next" type="button" hidden>Next target →</button>
+        <button id="again" type="button" hidden>Restart round</button>
+        <label class="mute"><input id="mute" type="checkbox"> Mute</label>
+      </div>
+      <div id="coach" aria-live="polite">Coach feedback appears here after each shot — no scrolling needed.</div>
+      <p class="hint">Aim with mouse or touch in the scope. Reticle marks are 1 mil apart. Flags read near → mid → far; flag points downwind, longer = stronger.</p>
+    </aside>
+  </section>
+</main>
+<script src="app.js"></script>
+</body></html>
